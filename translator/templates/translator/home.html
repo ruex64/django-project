@@ -1,0 +1,29 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}Home - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h1>🌐 Language Translation Bot</h1>
+<p style="text-align: center; color: #666; margin-bottom: 2rem;">
+    Welcome to the Language Translation Bot! Translate your queries, PDF files, and text documents with ease.
+</p>
+
+<div style="text-align: center;">
+    {% if user.is_authenticated %}
+        <p style="margin-bottom: 1rem;">You are logged in as <strong>{{ user.username }}</strong></p>
+        <a href="{% url 'dashboard' %}" class="btn" style="display: inline-block; width: auto; padding: 0.75rem 2rem; text-decoration: none;">
+            Go to Dashboard
+        </a>
+    {% else %}
+        <p style="margin-bottom: 1rem;">Please log in or register to start using the translation service.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="{% url 'login' %}" class="btn" style="width: auto; padding: 0.75rem 2rem; text-decoration: none;">
+                Login
+            </a>
+            <a href="{% url 'register' %}" class="btn" style="width: auto; padding: 0.75rem 2rem; text-decoration: none; background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);">
+                Register
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

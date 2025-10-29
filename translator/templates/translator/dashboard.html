@@ -1,0 +1,45 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}Dashboard - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h2>User Dashboard</h2>
+
+<div class="user-info">
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p>
+        <strong>Role:</strong> 
+        {% if user.role == 'admin' %}
+            <span class="badge badge-admin">Admin</span>
+        {% else %}
+            <span class="badge badge-user">User</span>
+        {% endif %}
+    </p>
+    <p><strong>Member since:</strong> {{ user.date_joined|date:"F d, Y" }}</p>
+</div>
+
+<div style="margin-top: 2rem;">
+    <h3 style="color: #333; margin-bottom: 1rem;">Translation Services</h3>
+    <p style="color: #666;">
+        Welcome to your dashboard! Here you can access translation services for:
+    </p>
+    <ul style="color: #666; margin-left: 2rem; margin-top: 1rem;">
+        <li>Text queries</li>
+        <li>PDF documents</li>
+        <li>Text files</li>
+    </ul>
+    <p style="color: #999; margin-top: 1rem; font-style: italic;">
+        Translation functionality will be available soon...
+    </p>
+</div>
+
+{% if user.is_admin_user %}
+<div style="margin-top: 2rem; padding: 1rem; background: #fff3cd; border-radius: 5px; border: 1px solid #ffeeba;">
+    <p style="color: #856404; margin: 0;">
+        <strong>🔑 Admin Access:</strong> You have administrator privileges. 
+        <a href="/admin/" style="color: #856404; font-weight: 600;">Access Admin Panel</a>
+    </p>
+</div>
+{% endif %}
+{% endblock %}
