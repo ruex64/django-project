@@ -1,0 +1,45 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}File History - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h2>📁 File History</h2>
+
+<p style="color: #666; margin-bottom: 1.5rem;">View all your previously uploaded and translated files.</p>
+
+{% if files %}
+    <div style="margin-bottom: 2rem;">
+        {% for file in files %}
+        <div style="background: #f8f9fa; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border-left: 4px solid #764ba2;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                <div style="flex: 1;">
+                    <strong style="color: #333;">{{ file.original_filename }}</strong>
+                    <p style="color: #666; font-size: 0.875rem; margin: 0.25rem 0;">
+                        Type: {{ file.get_file_type_display }} | Size: {{ file.get_file_size }} | Target: {{ file.target_language }}
+                    </p>
+                </div>
+                <span style="color: #999; font-size: 0.875rem;">{{ file.created_at|date:"M d, Y" }}</span>
+            </div>
+            <a href="{% url 'file_detail' file.pk %}" style="color: #764ba2; text-decoration: none; font-size: 0.875rem;">
+                View Details →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if files|length > 10 %}
+    <p style="color: #999; text-align: center;">Showing {{ files|length }} files</p>
+    {% endif %}
+{% else %}
+    <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 8px;">
+        <p style="color: #999; font-size: 1.125rem; margin-bottom: 1rem;">No files uploaded yet</p>
+        <a href="{% url 'upload_file' %}" class="btn" style="text-decoration: none; display: inline-block; width: auto; padding: 0.75rem 1.5rem;">
+            Upload Your First File
+        </a>
+    </div>
+{% endif %}
+
+<div class="text-center" style="margin-top: 1.5rem;">
+    <a href="{% url 'dashboard' %}" style="color: #667eea;">← Back to Dashboard</a>
+</div>
+{% endblock %}

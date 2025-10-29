@@ -1,0 +1,43 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}Translation Details - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h2>Translation Details</h2>
+
+<div style="margin-bottom: 1.5rem;">
+    <p style="color: #666;">
+        <strong>Date:</strong> {{ translation.created_at|date:"F d, Y - h:i A" }}
+    </p>
+    <p style="color: #666;">
+        <strong>Target Language:</strong> {{ translation.target_language }}
+    </p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <h3 style="color: #333; margin-bottom: 0.5rem;">Original Text:</h3>
+    <div style="padding: 1rem; background: #f8f9fa; border-radius: 5px; border-left: 4px solid #999;">
+        <p style="margin: 0; white-space: pre-wrap;">{{ translation.original_text }}</p>
+    </div>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <h3 style="color: #333; margin-bottom: 0.5rem;">Translated Text:</h3>
+    <div style="padding: 1rem; background: #f8f9fa; border-radius: 5px; border-left: 4px solid #667eea;">
+        <p style="margin: 0; white-space: pre-wrap;">{{ translation.translated_text }}</p>
+    </div>
+</div>
+
+<div style="display: flex; gap: 1rem;">
+    <a href="{% url 'translate_text' %}" class="btn" style="text-decoration: none; display: inline-block; width: auto; padding: 0.75rem 1.5rem;">
+        New Translation
+    </a>
+    <a href="{% url 'translation_history' %}" style="padding: 0.75rem 1.5rem; background: #f8f9fa; color: #333; border: 2px solid #e0e0e0; border-radius: 5px; text-decoration: none; display: inline-block;">
+        View History
+    </a>
+</div>
+
+<div class="text-center" style="margin-top: 1.5rem;">
+    <a href="{% url 'dashboard' %}" style="color: #667eea;">← Back to Dashboard</a>
+</div>
+{% endblock %}

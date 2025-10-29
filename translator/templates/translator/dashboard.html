@@ -21,17 +21,64 @@
 
 <div style="margin-top: 2rem;">
     <h3 style="color: #333; margin-bottom: 1rem;">Translation Services</h3>
-    <p style="color: #666;">
-        Welcome to your dashboard! Here you can access translation services for:
-    </p>
-    <ul style="color: #666; margin-left: 2rem; margin-top: 1rem;">
-        <li>Text queries</li>
-        <li>PDF documents</li>
-        <li>Text files</li>
-    </ul>
-    <p style="color: #999; margin-top: 1rem; font-style: italic;">
-        Translation functionality will be available soon...
-    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <a href="{% url 'translate_text' %}" style="text-decoration: none;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 8px; text-align: center; color: white; transition: transform 0.2s;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+                <strong>Translate Text</strong>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem; opacity: 0.9;">Type or paste text</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'upload_file' %}" style="text-decoration: none;">
+            <div style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); padding: 1.5rem; border-radius: 8px; text-align: center; color: white; transition: transform 0.2s;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📄</div>
+                <strong>Upload File</strong>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem; opacity: 0.9;">PDF or TXT files</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'query' %}" style="text-decoration: none;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 8px; text-align: center; color: white; transition: transform 0.2s;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">❓</div>
+                <strong>Ask Query</strong>
+                <p style="font-size: 0.875rem; margin-top: 0.5rem; opacity: 0.9;">Get help with questions</p>
+            </div>
+        </a>
+    </div>
+    
+    <h3 style="color: #333; margin-bottom: 1rem; margin-top: 2rem;">History</h3>
+    
+    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+        <a href="{% url 'translation_history' %}" style="text-decoration: none; flex: 1;">
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; text-align: center; border: 2px solid #e0e0e0;">
+                <strong style="color: #333;">📋 Translation History</strong>
+            </div>
+        </a>
+        
+        <a href="{% url 'file_history' %}" style="text-decoration: none; flex: 1;">
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; text-align: center; border: 2px solid #e0e0e0;">
+                <strong style="color: #333;">📁 File History</strong>
+            </div>
+        </a>
+    </div>
+    
+    {% if recent_translations %}
+    <div style="margin-top: 1.5rem;">
+        <h4 style="color: #555;">Recent Translations</h4>
+        <ul style="list-style: none; padding: 0;">
+            {% for translation in recent_translations %}
+            <li style="background: #f8f9fa; padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 5px;">
+                <a href="{% url 'translation_detail' translation.pk %}" style="color: #667eea; text-decoration: none;">
+                    {{ translation.original_text|truncatewords:10 }} → {{ translation.target_language }}
+                </a>
+                <span style="color: #999; font-size: 0.875rem; float: right;">{{ translation.created_at|date:"M d, Y" }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
 </div>
 
 {% if user.is_admin_user %}

@@ -1,0 +1,52 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}Ask Query - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h2>❓ Ask a Query</h2>
+
+<p style="color: #666; margin-bottom: 1.5rem;">Ask any question or describe what you need help with. Our AI assistant will provide you with a helpful response.</p>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.query.id_for_label }}">Your Question:</label>
+        {{ form.query }}
+        {% if form.query.errors %}
+            <ul class="errorlist">
+                {% for error in form.query.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <small style="color: #666;">{{ form.query.help_text }}</small>
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.context.id_for_label }}">Additional Context (Optional):</label>
+        {{ form.context }}
+        {% if form.context.errors %}
+            <ul class="errorlist">
+                {% for error in form.context.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <small style="color: #666;">{{ form.context.help_text }}</small>
+    </div>
+    
+    <button type="submit" class="btn">🤖 Get Answer</button>
+</form>
+
+{% if response %}
+<div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea;">
+    <h3 style="color: #333; margin-bottom: 1rem;">Response:</h3>
+    <div style="color: #555; line-height: 1.6; white-space: pre-wrap;">{{ response }}</div>
+</div>
+{% endif %}
+
+<div class="text-center" style="margin-top: 1.5rem;">
+    <a href="{% url 'dashboard' %}" style="color: #667eea;">← Back to Dashboard</a>
+</div>
+{% endblock %}

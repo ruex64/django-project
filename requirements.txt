@@ -2,3 +2,10 @@ Django==5.2.7
 asgiref==3.10.0
 sqlparse==0.5.3
 tzdata==2025.2
+
+# AI and Translation
+google-generativeai==0.8.5
+python-dotenv==1.2.1
+
+# File Processing
+PyPDF2==3.0.1

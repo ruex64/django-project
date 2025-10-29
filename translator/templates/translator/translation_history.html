@@ -1,0 +1,45 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}Translation History - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h2>📋 Translation History</h2>
+
+<p style="color: #666; margin-bottom: 1.5rem;">View all your previous text translations.</p>
+
+{% if translations %}
+    <div style="margin-bottom: 2rem;">
+        {% for translation in translations %}
+        <div style="background: #f8f9fa; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border-left: 4px solid #667eea;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                <div style="flex: 1;">
+                    <strong style="color: #333;">{{ translation.original_text|truncatewords:15 }}</strong>
+                    <p style="color: #666; font-size: 0.875rem; margin: 0.25rem 0;">
+                        Target: {{ translation.target_language }}
+                    </p>
+                </div>
+                <span style="color: #999; font-size: 0.875rem;">{{ translation.created_at|date:"M d, Y" }}</span>
+            </div>
+            <a href="{% url 'translation_detail' translation.pk %}" style="color: #667eea; text-decoration: none; font-size: 0.875rem;">
+                View Details →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if translations|length > 10 %}
+    <p style="color: #999; text-align: center;">Showing {{ translations|length }} translations</p>
+    {% endif %}
+{% else %}
+    <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 8px;">
+        <p style="color: #999; font-size: 1.125rem; margin-bottom: 1rem;">No translations yet</p>
+        <a href="{% url 'translate_text' %}" class="btn" style="text-decoration: none; display: inline-block; width: auto; padding: 0.75rem 1.5rem;">
+            Create Your First Translation
+        </a>
+    </div>
+{% endif %}
+
+<div class="text-center" style="margin-top: 1.5rem;">
+    <a href="{% url 'dashboard' %}" style="color: #667eea;">← Back to Dashboard</a>
+</div>
+{% endblock %}

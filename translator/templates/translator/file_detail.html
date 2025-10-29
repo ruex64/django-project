@@ -1,0 +1,54 @@
+{% extends 'translator/base.html' %}
+
+{% block title %}File Details - Language Translation Bot{% endblock %}
+
+{% block content %}
+<h2>File Details</h2>
+
+<div style="margin-bottom: 1.5rem;">
+    <p style="color: #666;">
+        <strong>File Name:</strong> {{ file.original_filename }}
+    </p>
+    <p style="color: #666;">
+        <strong>File Type:</strong> {{ file.get_file_type_display }}
+    </p>
+    <p style="color: #666;">
+        <strong>File Size:</strong> {{ file.get_file_size }}
+    </p>
+    <p style="color: #666;">
+        <strong>Uploaded:</strong> {{ file.created_at|date:"F d, Y - h:i A" }}
+    </p>
+    <p style="color: #666;">
+        <strong>Target Language:</strong> {{ file.target_language }}
+    </p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <h3 style="color: #333; margin-bottom: 0.5rem;">Extracted Text:</h3>
+    <div style="padding: 1rem; background: #f8f9fa; border-radius: 5px; border-left: 4px solid #999; max-height: 300px; overflow-y: auto;">
+        <p style="margin: 0; white-space: pre-wrap;">{{ file.extracted_text }}</p>
+    </div>
+</div>
+
+{% if file.translated_text %}
+<div style="margin-bottom: 2rem;">
+    <h3 style="color: #333; margin-bottom: 0.5rem;">Translated Text:</h3>
+    <div style="padding: 1rem; background: #f8f9fa; border-radius: 5px; border-left: 4px solid #667eea; max-height: 300px; overflow-y: auto;">
+        <p style="margin: 0; white-space: pre-wrap;">{{ file.translated_text }}</p>
+    </div>
+</div>
+{% endif %}
+
+<div style="display: flex; gap: 1rem;">
+    <a href="{% url 'upload_file' %}" class="btn" style="text-decoration: none; display: inline-block; width: auto; padding: 0.75rem 1.5rem;">
+        Upload Another File
+    </a>
+    <a href="{% url 'file_history' %}" style="padding: 0.75rem 1.5rem; background: #f8f9fa; color: #333; border: 2px solid #e0e0e0; border-radius: 5px; text-decoration: none; display: inline-block;">
+        View History
+    </a>
+</div>
+
+<div class="text-center" style="margin-top: 1.5rem;">
+    <a href="{% url 'dashboard' %}" style="color: #667eea;">← Back to Dashboard</a>
+</div>
+{% endblock %}

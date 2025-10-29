@@ -1,8 +1,33 @@
 # Language Translation Bot
 
-A Django-based language translation application that allows students to translate queries, PDF files, and text documents.
+A Django-based language translation application powered by **Google Gemini AI** that allows students to translate queries, PDF files, and text documents.
 
-## Project Structure
+## 🌟 Features
+
+### ✅ Complete Authentication System
+- Custom User model with role-based access control
+- Two roles: **User** (default) and **Admin**
+- User registration with email validation
+- Secure login/logout functionality
+- Protected dashboard requiring authentication
+- Django admin panel for user management
+
+### ✅ AI-Powered Translation (Gemini API)
+- **Text Translation**: Translate any text to 19+ languages
+- **File Upload**: Support for PDF and TXT files (max 5MB)
+- **Smart Query Resolution**: Ask questions and get AI-powered answers
+- **Context-Aware**: Provide context for better query responses
+- **Translation History**: View all past translations
+- **File History**: Track all uploaded and processed files
+
+### ✅ Supported Languages
+Spanish, French, German, Italian, Portuguese, Chinese, Japanese, Korean, Arabic, Russian, Hindi, Dutch, Swedish, Turkish, Polish, Vietnamese, Thai, Indonesian, English
+
+### ✅ Database
+- SQLite database
+- Models: User, Translation, UploadedFile
+- Automatic text extraction from files
+- File metadata storage
 
 ```
 Language Agnostic Bot/

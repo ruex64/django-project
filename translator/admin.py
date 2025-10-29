@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User
+from .models import User, Translation, UploadedFile
 
 # Register your models here.
 
@@ -31,3 +31,32 @@ class UserAdmin(BaseUserAdmin):
             'fields': ('username', 'email', 'password1', 'password2', 'role'),
         }),
     )
+
+
+@admin.register(Translation)
+class TranslationAdmin(admin.ModelAdmin):
+    """
+    Admin interface for Translation model
+    """
+    list_display = ('user', 'source_language', 'target_language', 'created_at', 'get_preview')
+    list_filter = ('source_language', 'target_language', 'created_at')
+    search_fields = ('user__username', 'original_text', 'translated_text')
+    readonly_fields = ('created_at', 'updated_at')
+    date_hierarchy = 'created_at'
+    
+    def get_preview(self, obj):
+        """Show preview of original text"""
+        return obj.original_text[:50] + '...' if len(obj.original_text) > 50 else obj.original_text
+    get_preview.short_description = 'Text Preview'
+
+
+@admin.register(UploadedFile)
+class UploadedFileAdmin(admin.ModelAdmin):
+    """
+    Admin interface for UploadedFile model
+    """
+    list_display = ('original_filename', 'user', 'file_type', 'get_file_size', 'created_at')
+    list_filter = ('file_type', 'created_at')
+    search_fields = ('original_filename', 'user__username', 'extracted_text')
+    readonly_fields = ('created_at', 'get_file_size')
+    date_hierarchy = 'created_at'
